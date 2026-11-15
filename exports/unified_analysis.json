@@ -1,0 +1,1312 @@
+{
+    "dataset": {
+        "filename": "students.csv",
+        "total_records": 12,
+        "columns": [
+            "name",
+            "age",
+            "marks"
+        ]
+    },
+    "schema": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "age": {
+            "type": "integer",
+            "required": true
+        },
+        "marks": {
+            "type": "float",
+            "required": false
+        }
+    },
+    "validation": {
+        "valid_records": [
+            {
+                "name": "Rahul",
+                "age": "20",
+                "marks": "85"
+            },
+            {
+                "name": "Neha",
+                "age": "21",
+                "marks": "90"
+            },
+            {
+                "name": "Karan",
+                "age": "0",
+                "marks": "68"
+            },
+            {
+                "name": "Meera",
+                "age": " 23 ",
+                "marks": "88"
+            },
+            {
+                "name": "Riya",
+                "age": "19",
+                "marks": ""
+            },
+            {
+                "name": "Rahul",
+                "age": "20",
+                "marks": "85"
+            },
+            {
+                "name": "Arjun",
+                "age": "22",
+                "marks": "1000"
+            },
+            {
+                "name": "Sana",
+                "age": "24",
+                "marks": "81"
+            },
+            {
+                "name": "Vikram",
+                "age": "21",
+                "marks": "79"
+            }
+        ],
+        "invalid_records": [
+            {
+                "row_index": 2,
+                "record": {
+                    "name": "Priya",
+                    "age": "",
+                    "marks": "92"
+                },
+                "errors": [
+                    "Missing required field: age"
+                ]
+            },
+            {
+                "row_index": 3,
+                "record": {
+                    "name": "Aman",
+                    "age": "unknown",
+                    "marks": "76"
+                },
+                "errors": [
+                    "Invalid type for age: expected integer"
+                ]
+            },
+            {
+                "row_index": 8,
+                "record": {
+                    "name": "",
+                    "age": "",
+                    "marks": "55"
+                },
+                "errors": [
+                    "Missing required field: name",
+                    "Missing required field: age"
+                ]
+            }
+        ],
+        "valid_count": 9,
+        "invalid_count": 3
+    },
+    "profiling": {
+        "total_records": 12,
+        "columns": {
+            "age": {
+                "count": 9,
+                "missing_count": 2,
+                "invalid_count": 1,
+                "missing_row_indices": [
+                    2,
+                    8
+                ],
+                "invalid_row_indices": [
+                    3
+                ],
+                "statistics": {
+                    "mean": 18.88888888888889,
+                    "median": 21.0,
+                    "std": 6.83852557930183,
+                    "min": 0.0,
+                    "max": 24.0,
+                    "q1": 20.0,
+                    "q3": 22.0
+                },
+                "anomalies": {
+                    "iqr": {
+                        "status": "completed",
+                        "q1": 20.0,
+                        "q3": 22.0,
+                        "iqr": 2.0,
+                        "lower_bound": 17.0,
+                        "upper_bound": 25.0,
+                        "count": 1,
+                        "items": [
+                            {
+                                "row_index": 5,
+                                "value": 0.0
+                            }
+                        ]
+                    },
+                    "zscore": {
+                        "status": "completed",
+                        "mean": 18.88888888888889,
+                        "std": 6.83852557930183,
+                        "threshold": 3.0,
+                        "count": 0,
+                        "items": []
+                    },
+                    "modified_zscore": {
+                        "status": "completed",
+                        "median": 21.0,
+                        "mad": 1.0,
+                        "threshold": 3.5,
+                        "count": 1,
+                        "items": [
+                            {
+                                "row_index": 5,
+                                "value": 0.0,
+                                "score": 14.1645
+                            }
+                        ]
+                    }
+                }
+            },
+            "marks": {
+                "count": 11,
+                "missing_count": 1,
+                "invalid_count": 0,
+                "missing_row_indices": [
+                    7
+                ],
+                "invalid_row_indices": [],
+                "statistics": {
+                    "mean": 163.54545454545453,
+                    "median": 85.0,
+                    "std": 264.7068236357704,
+                    "min": 55.0,
+                    "max": 1000.0,
+                    "q1": 77.5,
+                    "q3": 89.0
+                },
+                "anomalies": {
+                    "iqr": {
+                        "status": "completed",
+                        "q1": 77.5,
+                        "q3": 89.0,
+                        "iqr": 11.5,
+                        "lower_bound": 60.25,
+                        "upper_bound": 106.25,
+                        "count": 2,
+                        "items": [
+                            {
+                                "row_index": 8,
+                                "value": 55.0
+                            },
+                            {
+                                "row_index": 10,
+                                "value": 1000.0
+                            }
+                        ]
+                    },
+                    "zscore": {
+                        "status": "completed",
+                        "mean": 163.54545454545453,
+                        "std": 264.7068236357704,
+                        "threshold": 3.0,
+                        "count": 1,
+                        "items": [
+                            {
+                                "row_index": 10,
+                                "value": 1000.0,
+                                "score": 3.1599281573696225
+                            }
+                        ]
+                    },
+                    "modified_zscore": {
+                        "status": "completed",
+                        "median": 85.0,
+                        "mad": 6.0,
+                        "threshold": 3.5,
+                        "count": 1,
+                        "items": [
+                            {
+                                "row_index": 10,
+                                "value": 1000.0,
+                                "score": 102.86125
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "duplicates": {
+        "duplicate_count": 1,
+        "unique_records": 8,
+        "skipped_records": 3,
+        "duplicate_row_indices": [
+            9
+        ],
+        "status": "completed"
+    },
+    "eda": {
+        "statistics": {
+            "total_records": 12,
+            "columns": {
+                "name": {
+                    "data_type": "string",
+                    "kind": "categorical",
+                    "missing_count": 1,
+                    "missing_row_indices": [
+                        8
+                    ],
+                    "statistics": {
+                        "count": 11,
+                        "unique_count": 10,
+                        "mode": "Rahul",
+                        "mode_frequency": 2,
+                        "top_values": [
+                            {
+                                "value": "Rahul",
+                                "frequency": 2
+                            },
+                            {
+                                "value": "Priya",
+                                "frequency": 1
+                            },
+                            {
+                                "value": "Aman",
+                                "frequency": 1
+                            },
+                            {
+                                "value": "Neha",
+                                "frequency": 1
+                            },
+                            {
+                                "value": "Karan",
+                                "frequency": 1
+                            },
+                            {
+                                "value": "Meera",
+                                "frequency": 1
+                            },
+                            {
+                                "value": "Riya",
+                                "frequency": 1
+                            },
+                            {
+                                "value": "Arjun",
+                                "frequency": 1
+                            },
+                            {
+                                "value": "Sana",
+                                "frequency": 1
+                            },
+                            {
+                                "value": "Vikram",
+                                "frequency": 1
+                            }
+                        ]
+                    }
+                },
+                "age": {
+                    "data_type": "integer",
+                    "kind": "numeric",
+                    "missing_count": 2,
+                    "invalid_count": 1,
+                    "missing_row_indices": [
+                        2,
+                        8
+                    ],
+                    "invalid_row_indices": [
+                        3
+                    ],
+                    "statistics": {
+                        "count": 9,
+                        "mean": 18.88888888888889,
+                        "median": 21.0,
+                        "mode": 20.0,
+                        "mode_frequency": 2,
+                        "min": 0.0,
+                        "max": 24.0,
+                        "range": 24.0,
+                        "std": 6.83852557930183,
+                        "variance": 46.76543209876543,
+                        "q1": 20.0,
+                        "q2": 21.0,
+                        "q3": 22.0,
+                        "iqr": 2.0,
+                        "skewness": -2.252990569344805,
+                        "kurtosis_excess": 3.5235688424179505
+                    }
+                },
+                "marks": {
+                    "data_type": "float",
+                    "kind": "numeric",
+                    "missing_count": 1,
+                    "invalid_count": 0,
+                    "missing_row_indices": [
+                        7
+                    ],
+                    "invalid_row_indices": [],
+                    "statistics": {
+                        "count": 11,
+                        "mean": 163.54545454545453,
+                        "median": 85.0,
+                        "mode": 85.0,
+                        "mode_frequency": 2,
+                        "min": 55.0,
+                        "max": 1000.0,
+                        "range": 945.0,
+                        "std": 264.7068236357704,
+                        "variance": 70069.70247933884,
+                        "q1": 77.5,
+                        "q2": 85.0,
+                        "q3": 89.0,
+                        "iqr": 11.5,
+                        "skewness": 2.838236240622015,
+                        "kurtosis_excess": 6.073967982915088
+                    }
+                }
+            }
+        },
+        "correlations": {
+            "total_records": 12,
+            "pearson": {
+                "columns": [
+                    "age",
+                    "marks"
+                ],
+                "matrix": [
+                    [
+                        1.0,
+                        0.17995996332324662
+                    ],
+                    [
+                        0.17995996332324662,
+                        1.0
+                    ]
+                ],
+                "pairs": [
+                    {
+                        "columns": [
+                            "age",
+                            "marks"
+                        ],
+                        "count": 8,
+                        "coefficient": 0.17995996332324662,
+                        "status": "completed"
+                    }
+                ]
+            },
+            "spearman": {
+                "columns": [
+                    "age",
+                    "marks"
+                ],
+                "matrix": [
+                    [
+                        1.0,
+                        0.3878859116524072
+                    ],
+                    [
+                        0.3878859116524072,
+                        1.0
+                    ]
+                ],
+                "pairs": [
+                    {
+                        "columns": [
+                            "age",
+                            "marks"
+                        ],
+                        "count": 8,
+                        "coefficient": 0.3878859116524072,
+                        "status": "completed"
+                    }
+                ]
+            },
+            "note": "Correlation describes association, not causation."
+        },
+        "chart_recommendations": [
+            {
+                "chart": "histogram",
+                "columns": [
+                    "age"
+                ],
+                "reason": "Inspect the numeric distribution."
+            },
+            {
+                "chart": "box",
+                "columns": [
+                    "age"
+                ],
+                "reason": "Inspect spread and potential outliers."
+            },
+            {
+                "chart": "histogram",
+                "columns": [
+                    "marks"
+                ],
+                "reason": "Inspect the numeric distribution."
+            },
+            {
+                "chart": "box",
+                "columns": [
+                    "marks"
+                ],
+                "reason": "Inspect spread and potential outliers."
+            },
+            {
+                "chart": "bar",
+                "columns": [
+                    "name"
+                ],
+                "reason": "Compare category frequencies."
+            },
+            {
+                "chart": "scatter",
+                "columns": [
+                    "age",
+                    "marks"
+                ],
+                "reason": "Explore the relationship between two numeric columns."
+            },
+            {
+                "chart": "correlation_heatmap",
+                "columns": [
+                    "age",
+                    "marks"
+                ],
+                "reason": "Compare pairwise numeric correlations."
+            }
+        ],
+        "figures": {
+            "histogram__age": "Figure({\n    'data': [{'bingroup': 'x',\n              'hovertemplate': 'age=%{x}<br>count=%{y}<extra></extra>',\n              'legendgroup': '',\n              'marker': {'color': '#636efa', 'pattern': {'shape': ''}},\n              'name': '',\n              'nbinsx': 30,\n              'orientation': 'v',\n              'showlegend': False,\n              'type': 'histogram',\n              'x': {'bdata': ('AAAAAAAANEAAAAAAAAA1QAAAAAAAAA' ... 'AAAAAANkAAAAAAAAA4QAAAAAAAADVA'),\n                    'dtype': 'f8'},\n              'xaxis': 'x',\n              'yaxis': 'y'}],\n    'layout': {'barmode': 'relative',\n               'legend': {'tracegroupgap': 0},\n               'template': '...',\n               'title': {'text': 'Distribution of age'},\n               'xaxis': {'anchor': 'y', 'domain': [0.0, 1.0], 'title': {'text': 'age'}},\n               'yaxis': {'anchor': 'x', 'domain': [0.0, 1.0], 'title': {'text': 'count'}}}\n})",
+            "box__age": "Figure({\n    'data': [{'alignmentgroup': 'True',\n              'boxpoints': 'outliers',\n              'hovertemplate': 'age=%{y}<extra></extra>',\n              'legendgroup': '',\n              'marker': {'color': '#636efa'},\n              'name': '',\n              'notched': False,\n              'offsetgroup': '',\n              'orientation': 'v',\n              'showlegend': False,\n              'type': 'box',\n              'x0': ' ',\n              'xaxis': 'x',\n              'y': {'bdata': ('AAAAAAAANEAAAAAAAAA1QAAAAAAAAA' ... 'AAAAAANkAAAAAAAAA4QAAAAAAAADVA'),\n                    'dtype': 'f8'},\n              'y0': ' ',\n              'yaxis': 'y'}],\n    'layout': {'boxmode': 'group',\n               'legend': {'tracegroupgap': 0},\n               'template': '...',\n               'title': {'text': 'Box plot of age'},\n               'xaxis': {'anchor': 'y', 'domain': [0.0, 1.0]},\n               'yaxis': {'anchor': 'x', 'domain': [0.0, 1.0], 'title': {'text': 'age'}}}\n})",
+            "histogram__marks": "Figure({\n    'data': [{'bingroup': 'x',\n              'hovertemplate': 'marks=%{x}<br>count=%{y}<extra></extra>',\n              'legendgroup': '',\n              'marker': {'color': '#636efa', 'pattern': {'shape': ''}},\n              'name': '',\n              'nbinsx': 30,\n              'orientation': 'v',\n              'showlegend': False,\n              'type': 'histogram',\n              'x': {'bdata': ('AAAAAABAVUAAAAAAAABXQAAAAAAAAF' ... 'AAQI9AAAAAAABAVEAAAAAAAMBTQA=='),\n                    'dtype': 'f8'},\n              'xaxis': 'x',\n              'yaxis': 'y'}],\n    'layout': {'barmode': 'relative',\n               'legend': {'tracegroupgap': 0},\n               'template': '...',\n               'title': {'text': 'Distribution of marks'},\n               'xaxis': {'anchor': 'y', 'domain': [0.0, 1.0], 'title': {'text': 'marks'}},\n               'yaxis': {'anchor': 'x', 'domain': [0.0, 1.0], 'title': {'text': 'count'}}}\n})",
+            "box__marks": "Figure({\n    'data': [{'alignmentgroup': 'True',\n              'boxpoints': 'outliers',\n              'hovertemplate': 'marks=%{y}<extra></extra>',\n              'legendgroup': '',\n              'marker': {'color': '#636efa'},\n              'name': '',\n              'notched': False,\n              'offsetgroup': '',\n              'orientation': 'v',\n              'showlegend': False,\n              'type': 'box',\n              'x0': ' ',\n              'xaxis': 'x',\n              'y': {'bdata': ('AAAAAABAVUAAAAAAAABXQAAAAAAAAF' ... 'AAQI9AAAAAAABAVEAAAAAAAMBTQA=='),\n                    'dtype': 'f8'},\n              'y0': ' ',\n              'yaxis': 'y'}],\n    'layout': {'boxmode': 'group',\n               'legend': {'tracegroupgap': 0},\n               'template': '...',\n               'title': {'text': 'Box plot of marks'},\n               'xaxis': {'anchor': 'y', 'domain': [0.0, 1.0]},\n               'yaxis': {'anchor': 'x', 'domain': [0.0, 1.0], 'title': {'text': 'marks'}}}\n})",
+            "bar__name": "Figure({\n    'data': [{'hovertemplate': 'name=%{x}<br>Frequency=%{y}<extra></extra>',\n              'legendgroup': '',\n              'marker': {'color': '#636efa', 'pattern': {'shape': ''}},\n              'name': '',\n              'orientation': 'v',\n              'showlegend': False,\n              'textposition': 'auto',\n              'type': 'bar',\n              'x': array(['Rahul', 'Priya', 'Aman', 'Neha', 'Karan', 'Meera', 'Riya', '', 'Arjun',\n                          'Sana', 'Vikram'], dtype=object),\n              'xaxis': 'x',\n              'y': {'bdata': 'AgEBAQEBAQEBAQE=', 'dtype': 'i1'},\n              'yaxis': 'y'}],\n    'layout': {'barmode': 'relative',\n               'legend': {'tracegroupgap': 0},\n               'template': '...',\n               'title': {'text': 'Frequency of name'},\n               'xaxis': {'anchor': 'y', 'domain': [0.0, 1.0], 'title': {'text': 'name'}},\n               'yaxis': {'anchor': 'x', 'domain': [0.0, 1.0], 'title': {'text': 'Frequency'}}}\n})",
+            "scatter__age__marks": "Figure({\n    'data': [{'hovertemplate': 'age=%{x}<br>marks=%{y}<extra></extra>',\n              'legendgroup': '',\n              'marker': {'color': '#636efa', 'symbol': 'circle'},\n              'mode': 'markers',\n              'name': '',\n              'orientation': 'v',\n              'showlegend': False,\n              'type': 'scatter',\n              'x': {'bdata': ('AAAAAAAANEAAAAAAAAA1QAAAAAAAAA' ... 'AAADZAAAAAAAAAOEAAAAAAAAA1QA=='),\n                    'dtype': 'f8'},\n              'xaxis': 'x',\n              'y': {'bdata': ('AAAAAABAVUAAAAAAAIBWQAAAAAAAAF' ... 'AAQI9AAAAAAABAVEAAAAAAAMBTQA=='),\n                    'dtype': 'f8'},\n              'yaxis': 'y'}],\n    'layout': {'legend': {'tracegroupgap': 0},\n               'template': '...',\n               'title': {'text': 'marks vs age'},\n               'xaxis': {'anchor': 'y', 'domain': [0.0, 1.0], 'title': {'text': 'age'}},\n               'yaxis': {'anchor': 'x', 'domain': [0.0, 1.0], 'title': {'text': 'marks'}}}\n})",
+            "correlation_heatmap__age__marks": "Figure({\n    'data': [{'coloraxis': 'coloraxis',\n              'hovertemplate': 'Variable: %{x}<br>Variable: %{y}<br>Correlation: %{z}<extra></extra>',\n              'name': '0',\n              'type': 'heatmap',\n              'x': [age, marks],\n              'xaxis': 'x',\n              'y': [age, marks],\n              'yaxis': 'y',\n              'z': {'bdata': 'AAAAAAAA8D+tBoiW7QjHP60GiJbtCMc/AAAAAAAA8D8=', 'dtype': 'f8', 'shape': '2, 2'}}],\n    'layout': {'coloraxis': {'autocolorscale': False,\n                             'cmax': 1,\n                             'cmin': -1,\n                             'colorbar': {'title': {'text': 'Correlation'}},\n                             'colorscale': [[0.0, 'rgb(5,48,97)'], [0.1,\n                                            'rgb(33,102,172)'], [0.2,\n                                            'rgb(67,147,195)'], [0.3,\n                                            'rgb(146,197,222)'], [0.4,\n                                            'rgb(209,229,240)'], [0.5,\n                                            'rgb(247,247,247)'], [0.6,\n                                            'rgb(253,219,199)'], [0.7,\n                                            'rgb(244,165,130)'], [0.8,\n                                            'rgb(214,96,77)'], [0.9,\n                                            'rgb(178,24,43)'], [1.0,\n                                            'rgb(103,0,31)']]},\n               'template': '...',\n               'title': {'text': 'Pearson correlation matrix'},\n               'xaxis': {'anchor': 'y', 'domain': [0.0, 1.0], 'title': {'text': 'Variable'}},\n               'yaxis': {'anchor': 'x', 'autorange': True, 'domain': [0.0, 1.0], 'title': {'text': 'Variable'}}}\n})"
+        }
+    },
+    "recommendations": [
+        {
+            "id": "REC-001",
+            "issue": "missing_values",
+            "message": "name contains missing values.",
+            "requires_user_approval": true,
+            "status": "pending",
+            "column": "name",
+            "row_indices": [
+                8
+            ],
+            "count": 1,
+            "suggested_action": "fill_missing",
+            "parameters": {
+                "column": "name",
+                "strategy": "mode",
+                "row_indices": [
+                    8
+                ]
+            },
+            "alternatives": [
+                {
+                    "action": "fill_missing",
+                    "parameters": {
+                        "column": "name",
+                        "strategy": "mode",
+                        "row_indices": [
+                            8
+                        ]
+                    }
+                },
+                {
+                    "action": "fill_missing",
+                    "parameters": {
+                        "column": "name",
+                        "strategy": "constant",
+                        "value": "UNKNOWN",
+                        "row_indices": [
+                            8
+                        ]
+                    }
+                },
+                {
+                    "action": "keep",
+                    "parameters": {
+                        "column": "name"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "REC-002",
+            "issue": "missing_values",
+            "message": "age contains missing values.",
+            "requires_user_approval": true,
+            "status": "pending",
+            "column": "age",
+            "row_indices": [
+                2,
+                8
+            ],
+            "count": 2,
+            "suggested_action": "fill_missing",
+            "parameters": {
+                "column": "age",
+                "strategy": "median",
+                "row_indices": [
+                    2,
+                    8
+                ]
+            },
+            "alternatives": [
+                {
+                    "action": "fill_missing",
+                    "parameters": {
+                        "column": "age",
+                        "strategy": "median",
+                        "row_indices": [
+                            2,
+                            8
+                        ]
+                    }
+                },
+                {
+                    "action": "keep",
+                    "parameters": {
+                        "column": "age"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "REC-003",
+            "issue": "invalid_type",
+            "message": "age contains invalid data types.",
+            "requires_user_approval": true,
+            "status": "pending",
+            "column": "age",
+            "row_indices": [
+                3
+            ],
+            "count": 1,
+            "suggested_action": "replace_invalid_with_missing",
+            "parameters": {
+                "column": "age",
+                "row_indices": [
+                    3
+                ]
+            },
+            "alternatives": [
+                {
+                    "action": "replace_invalid_with_missing",
+                    "parameters": {
+                        "column": "age",
+                        "row_indices": [
+                            3
+                        ]
+                    }
+                },
+                {
+                    "action": "remove_rows",
+                    "parameters": {
+                        "row_indices": [
+                            3
+                        ]
+                    }
+                },
+                {
+                    "action": "keep",
+                    "parameters": {
+                        "column": "age"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "REC-004",
+            "issue": "statistical_outlier",
+            "message": "age contains statistically unusual values.",
+            "requires_user_approval": true,
+            "status": "pending",
+            "column": "age",
+            "row_indices": [
+                5
+            ],
+            "findings": [
+                {
+                    "row_index": 5,
+                    "value": 0.0,
+                    "detectors": [
+                        "iqr",
+                        "modified_zscore"
+                    ]
+                }
+            ],
+            "count": 1,
+            "suggested_action": "review_outliers",
+            "parameters": {
+                "column": "age",
+                "row_indices": [
+                    5
+                ]
+            },
+            "alternatives": [
+                {
+                    "action": "keep",
+                    "parameters": {
+                        "column": "age"
+                    }
+                },
+                {
+                    "action": "remove_rows",
+                    "parameters": {
+                        "row_indices": [
+                            5
+                        ]
+                    }
+                },
+                {
+                    "action": "cap_values",
+                    "parameters": {
+                        "column": "age",
+                        "row_indices": [
+                            5
+                        ],
+                        "lower": 17.0,
+                        "upper": 25.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "REC-005",
+            "issue": "missing_values",
+            "message": "marks contains missing values.",
+            "requires_user_approval": true,
+            "status": "pending",
+            "column": "marks",
+            "row_indices": [
+                7
+            ],
+            "count": 1,
+            "suggested_action": "fill_missing",
+            "parameters": {
+                "column": "marks",
+                "strategy": "median",
+                "row_indices": [
+                    7
+                ]
+            },
+            "alternatives": [
+                {
+                    "action": "fill_missing",
+                    "parameters": {
+                        "column": "marks",
+                        "strategy": "median",
+                        "row_indices": [
+                            7
+                        ]
+                    }
+                },
+                {
+                    "action": "keep",
+                    "parameters": {
+                        "column": "marks"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "REC-006",
+            "issue": "statistical_outlier",
+            "message": "marks contains statistically unusual values.",
+            "requires_user_approval": true,
+            "status": "pending",
+            "column": "marks",
+            "row_indices": [
+                8,
+                10
+            ],
+            "findings": [
+                {
+                    "row_index": 8,
+                    "value": 55.0,
+                    "detectors": [
+                        "iqr"
+                    ]
+                },
+                {
+                    "row_index": 10,
+                    "value": 1000.0,
+                    "detectors": [
+                        "iqr",
+                        "zscore",
+                        "modified_zscore"
+                    ]
+                }
+            ],
+            "count": 2,
+            "suggested_action": "review_outliers",
+            "parameters": {
+                "column": "marks",
+                "row_indices": [
+                    8,
+                    10
+                ]
+            },
+            "alternatives": [
+                {
+                    "action": "keep",
+                    "parameters": {
+                        "column": "marks"
+                    }
+                },
+                {
+                    "action": "remove_rows",
+                    "parameters": {
+                        "row_indices": [
+                            8,
+                            10
+                        ]
+                    }
+                },
+                {
+                    "action": "cap_values",
+                    "parameters": {
+                        "column": "marks",
+                        "row_indices": [
+                            8,
+                            10
+                        ],
+                        "lower": 60.25,
+                        "upper": 106.25
+                    }
+                }
+            ]
+        },
+        {
+            "id": "REC-007",
+            "issue": "duplicate_records",
+            "message": "Duplicate records were detected.",
+            "requires_user_approval": true,
+            "status": "pending",
+            "row_indices": [
+                9
+            ],
+            "count": 1,
+            "suggested_action": "remove_rows",
+            "parameters": {
+                "row_indices": [
+                    9
+                ]
+            },
+            "alternatives": [
+                {
+                    "action": "remove_rows",
+                    "parameters": {
+                        "row_indices": [
+                            9
+                        ]
+                    }
+                },
+                {
+                    "action": "keep",
+                    "parameters": {
+                        "row_indices": [
+                            9
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "quality_report": {
+        "report_version": "1.0",
+        "summary": {
+            "total_records": 12,
+            "valid_records": 9,
+            "invalid_records": 3,
+            "duplicate_records": 1
+        },
+        "duplicate_statistics": {
+            "duplicate_count": 1,
+            "unique_records": 8,
+            "skipped_records": 3,
+            "duplicate_row_indices": [
+                9
+            ],
+            "status": "completed"
+        },
+        "profiling": {
+            "total_records": 12,
+            "columns": {
+                "age": {
+                    "count": 9,
+                    "missing_count": 2,
+                    "invalid_count": 1,
+                    "missing_row_indices": [
+                        2,
+                        8
+                    ],
+                    "invalid_row_indices": [
+                        3
+                    ],
+                    "statistics": {
+                        "mean": 18.88888888888889,
+                        "median": 21.0,
+                        "std": 6.83852557930183,
+                        "min": 0.0,
+                        "max": 24.0,
+                        "q1": 20.0,
+                        "q3": 22.0
+                    },
+                    "anomalies": {
+                        "iqr": {
+                            "status": "completed",
+                            "q1": 20.0,
+                            "q3": 22.0,
+                            "iqr": 2.0,
+                            "lower_bound": 17.0,
+                            "upper_bound": 25.0,
+                            "count": 1,
+                            "items": [
+                                {
+                                    "row_index": 5,
+                                    "value": 0.0
+                                }
+                            ]
+                        },
+                        "zscore": {
+                            "status": "completed",
+                            "mean": 18.88888888888889,
+                            "std": 6.83852557930183,
+                            "threshold": 3.0,
+                            "count": 0,
+                            "items": []
+                        },
+                        "modified_zscore": {
+                            "status": "completed",
+                            "median": 21.0,
+                            "mad": 1.0,
+                            "threshold": 3.5,
+                            "count": 1,
+                            "items": [
+                                {
+                                    "row_index": 5,
+                                    "value": 0.0,
+                                    "score": 14.1645
+                                }
+                            ]
+                        }
+                    }
+                },
+                "marks": {
+                    "count": 11,
+                    "missing_count": 1,
+                    "invalid_count": 0,
+                    "missing_row_indices": [
+                        7
+                    ],
+                    "invalid_row_indices": [],
+                    "statistics": {
+                        "mean": 163.54545454545453,
+                        "median": 85.0,
+                        "std": 264.7068236357704,
+                        "min": 55.0,
+                        "max": 1000.0,
+                        "q1": 77.5,
+                        "q3": 89.0
+                    },
+                    "anomalies": {
+                        "iqr": {
+                            "status": "completed",
+                            "q1": 77.5,
+                            "q3": 89.0,
+                            "iqr": 11.5,
+                            "lower_bound": 60.25,
+                            "upper_bound": 106.25,
+                            "count": 2,
+                            "items": [
+                                {
+                                    "row_index": 8,
+                                    "value": 55.0
+                                },
+                                {
+                                    "row_index": 10,
+                                    "value": 1000.0
+                                }
+                            ]
+                        },
+                        "zscore": {
+                            "status": "completed",
+                            "mean": 163.54545454545453,
+                            "std": 264.7068236357704,
+                            "threshold": 3.0,
+                            "count": 1,
+                            "items": [
+                                {
+                                    "row_index": 10,
+                                    "value": 1000.0,
+                                    "score": 3.1599281573696225
+                                }
+                            ]
+                        },
+                        "modified_zscore": {
+                            "status": "completed",
+                            "median": 85.0,
+                            "mad": 6.0,
+                            "threshold": 3.5,
+                            "count": 1,
+                            "items": [
+                                {
+                                    "row_index": 10,
+                                    "value": 1000.0,
+                                    "score": 102.86125
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "recommendations": [
+            {
+                "id": "REC-001",
+                "issue": "missing_values",
+                "message": "name contains missing values.",
+                "requires_user_approval": true,
+                "status": "pending",
+                "column": "name",
+                "row_indices": [
+                    8
+                ],
+                "count": 1,
+                "suggested_action": "fill_missing",
+                "parameters": {
+                    "column": "name",
+                    "strategy": "mode",
+                    "row_indices": [
+                        8
+                    ]
+                },
+                "alternatives": [
+                    {
+                        "action": "fill_missing",
+                        "parameters": {
+                            "column": "name",
+                            "strategy": "mode",
+                            "row_indices": [
+                                8
+                            ]
+                        }
+                    },
+                    {
+                        "action": "fill_missing",
+                        "parameters": {
+                            "column": "name",
+                            "strategy": "constant",
+                            "value": "UNKNOWN",
+                            "row_indices": [
+                                8
+                            ]
+                        }
+                    },
+                    {
+                        "action": "keep",
+                        "parameters": {
+                            "column": "name"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "REC-002",
+                "issue": "missing_values",
+                "message": "age contains missing values.",
+                "requires_user_approval": true,
+                "status": "pending",
+                "column": "age",
+                "row_indices": [
+                    2,
+                    8
+                ],
+                "count": 2,
+                "suggested_action": "fill_missing",
+                "parameters": {
+                    "column": "age",
+                    "strategy": "median",
+                    "row_indices": [
+                        2,
+                        8
+                    ]
+                },
+                "alternatives": [
+                    {
+                        "action": "fill_missing",
+                        "parameters": {
+                            "column": "age",
+                            "strategy": "median",
+                            "row_indices": [
+                                2,
+                                8
+                            ]
+                        }
+                    },
+                    {
+                        "action": "keep",
+                        "parameters": {
+                            "column": "age"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "REC-003",
+                "issue": "invalid_type",
+                "message": "age contains invalid data types.",
+                "requires_user_approval": true,
+                "status": "pending",
+                "column": "age",
+                "row_indices": [
+                    3
+                ],
+                "count": 1,
+                "suggested_action": "replace_invalid_with_missing",
+                "parameters": {
+                    "column": "age",
+                    "row_indices": [
+                        3
+                    ]
+                },
+                "alternatives": [
+                    {
+                        "action": "replace_invalid_with_missing",
+                        "parameters": {
+                            "column": "age",
+                            "row_indices": [
+                                3
+                            ]
+                        }
+                    },
+                    {
+                        "action": "remove_rows",
+                        "parameters": {
+                            "row_indices": [
+                                3
+                            ]
+                        }
+                    },
+                    {
+                        "action": "keep",
+                        "parameters": {
+                            "column": "age"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "REC-004",
+                "issue": "statistical_outlier",
+                "message": "age contains statistically unusual values.",
+                "requires_user_approval": true,
+                "status": "pending",
+                "column": "age",
+                "row_indices": [
+                    5
+                ],
+                "findings": [
+                    {
+                        "row_index": 5,
+                        "value": 0.0,
+                        "detectors": [
+                            "iqr",
+                            "modified_zscore"
+                        ]
+                    }
+                ],
+                "count": 1,
+                "suggested_action": "review_outliers",
+                "parameters": {
+                    "column": "age",
+                    "row_indices": [
+                        5
+                    ]
+                },
+                "alternatives": [
+                    {
+                        "action": "keep",
+                        "parameters": {
+                            "column": "age"
+                        }
+                    },
+                    {
+                        "action": "remove_rows",
+                        "parameters": {
+                            "row_indices": [
+                                5
+                            ]
+                        }
+                    },
+                    {
+                        "action": "cap_values",
+                        "parameters": {
+                            "column": "age",
+                            "row_indices": [
+                                5
+                            ],
+                            "lower": 17.0,
+                            "upper": 25.0
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "REC-005",
+                "issue": "missing_values",
+                "message": "marks contains missing values.",
+                "requires_user_approval": true,
+                "status": "pending",
+                "column": "marks",
+                "row_indices": [
+                    7
+                ],
+                "count": 1,
+                "suggested_action": "fill_missing",
+                "parameters": {
+                    "column": "marks",
+                    "strategy": "median",
+                    "row_indices": [
+                        7
+                    ]
+                },
+                "alternatives": [
+                    {
+                        "action": "fill_missing",
+                        "parameters": {
+                            "column": "marks",
+                            "strategy": "median",
+                            "row_indices": [
+                                7
+                            ]
+                        }
+                    },
+                    {
+                        "action": "keep",
+                        "parameters": {
+                            "column": "marks"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "REC-006",
+                "issue": "statistical_outlier",
+                "message": "marks contains statistically unusual values.",
+                "requires_user_approval": true,
+                "status": "pending",
+                "column": "marks",
+                "row_indices": [
+                    8,
+                    10
+                ],
+                "findings": [
+                    {
+                        "row_index": 8,
+                        "value": 55.0,
+                        "detectors": [
+                            "iqr"
+                        ]
+                    },
+                    {
+                        "row_index": 10,
+                        "value": 1000.0,
+                        "detectors": [
+                            "iqr",
+                            "zscore",
+                            "modified_zscore"
+                        ]
+                    }
+                ],
+                "count": 2,
+                "suggested_action": "review_outliers",
+                "parameters": {
+                    "column": "marks",
+                    "row_indices": [
+                        8,
+                        10
+                    ]
+                },
+                "alternatives": [
+                    {
+                        "action": "keep",
+                        "parameters": {
+                            "column": "marks"
+                        }
+                    },
+                    {
+                        "action": "remove_rows",
+                        "parameters": {
+                            "row_indices": [
+                                8,
+                                10
+                            ]
+                        }
+                    },
+                    {
+                        "action": "cap_values",
+                        "parameters": {
+                            "column": "marks",
+                            "row_indices": [
+                                8,
+                                10
+                            ],
+                            "lower": 60.25,
+                            "upper": 106.25
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "REC-007",
+                "issue": "duplicate_records",
+                "message": "Duplicate records were detected.",
+                "requires_user_approval": true,
+                "status": "pending",
+                "row_indices": [
+                    9
+                ],
+                "count": 1,
+                "suggested_action": "remove_rows",
+                "parameters": {
+                    "row_indices": [
+                        9
+                    ]
+                },
+                "alternatives": [
+                    {
+                        "action": "remove_rows",
+                        "parameters": {
+                            "row_indices": [
+                                9
+                            ]
+                        }
+                    },
+                    {
+                        "action": "keep",
+                        "parameters": {
+                            "row_indices": [
+                                9
+                            ]
+                        }
+                    }
+                ]
+            }
+        ],
+        "transformation_log": []
+    }
+}
